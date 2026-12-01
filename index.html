@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <title>ACeS</title>
-<meta name="description" content="ACeS uses constrained AI agents to turn security alerts and endpoint patch data into evidence-backed customer reports, with a person approving every report.">
+<meta name="description" content="ACeS uses constrained AI agents to turn security alerts and endpoint patch data into evidence-backed customer reports, with a person approving every report. Delivered to its industry sponsor as v1.0.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800;100,500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -80,7 +80,7 @@
 
   /* Stat strip */
   .stats { background: var(--surface); border-bottom: 1px solid var(--rule); }
-  .stats .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 28px; }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-block: 28px; }
   .stat b { display: block; font: 800 2.4rem/1 var(--display); font-stretch: 112%; color: var(--brand);
     font-variant-numeric: tabular-nums; margin-bottom: 6px; }
   .stat span { color: var(--muted); font-size: .98rem; }
@@ -174,7 +174,7 @@
     ol.steps li { padding-left: 54px; }
     ol.steps li::before { position: absolute; left: 0; top: 0; margin: 0; }
     ol.steps li::after { display: none; }
-    .team, .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .team, .controls, .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ladder li { grid-template-columns: 32px minmax(0, 1fr); }
     .ladder li span { grid-column: 2; }
   }
@@ -203,6 +203,7 @@
       <li><a href="#features">Features</a></li>
       <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#security">Security</a></li>
+      <li><a href="#delivered">Delivered</a></li>
       <li><a href="#team">The Team</a></li>
     </ul>
   </div>
@@ -214,12 +215,12 @@
       <p class="eyebrow">Built with an industry sponsor · KSU SWE 4724 · Fall 2026</p>
       <h1>ACeS</h1>
       <h2>Agentic Customer Success</h2>
-      <p>A Phase 1 proof of concept that turns security alerts and endpoint patch data into an evidence-backed draft report for a customer review. AI explains the findings; fixed rules find them; a person approves every report.</p>
+      <p>A Phase 1 proof of concept that turns security alerts and endpoint patch data into an evidence-backed draft report for a customer review. AI explains the findings; fixed rules find them; a person approves every report. Delivered to our sponsor as v1.0 on November 30, 2026.</p>
       <a class="cta" href="#features">Learn more ↓</a>
     </div>
     <figure class="hero-shot">
-      <img src="assets/demo-run.png" width="1400" height="985" alt="An ACeS run in the agent chat: the plan, data collection, finding rules, AI explanation, a fact-check where 23 of 23 sentences matched the data, and a draft waiting for approval.">
-      <figcaption>A full ACeS run in the agent chat · synthetic test data</figcaption>
+      <img src="assets/demo-run.png" width="1600" height="956" alt="The ACeS web app reviewing a draft for a made-up client: a fact-check where 37 of 37 AI sentences matched the data, buttons for the evidence download, and a review panel to approve, request changes or reject.">
+      <figcaption>Reviewing a draft in the ACeS web app · made-up demo data</figcaption>
     </figure>
   </div>
 </header>
@@ -229,6 +230,7 @@
     <div class="stat"><b>2</b><span>security platforms, matched device by device: SIEM alerts and endpoint patching</span></div>
     <div class="stat"><b>0</b><span>tools or credentials held by any AI agent</span></div>
     <div class="stat"><b>1</b><span>human approval required before any report is released</span></div>
+    <div class="stat"><b>996</b><span>automated tests on every change, 88 of them for security</span></div>
   </div>
 </div>
 
@@ -236,8 +238,8 @@
 <section class="block" id="features">
   <div class="wrap">
     <div class="section-head">
-      <h2>Hours of console research, drafted in minutes</h2>
-      <p>Customer Success teams at security providers spend much of their week pulling numbers from separate consoles before every customer call. ACeS collects that data, finds what matters with fixed rules, and drafts the review, so the team starts from a report instead of a blank page.</p>
+      <h2>Hours of console research, ready in seconds</h2>
+      <p>Customer Success teams at security providers spend much of their week pulling numbers from separate consoles before every customer call. ACeS collects that data, finds what matters with fixed rules, and drafts the review, so the team starts from a report instead of a blank page. With the data collected ahead of time, a draft is ready in seconds.</p>
     </div>
 
     <article class="feature">
@@ -262,11 +264,23 @@
       <div class="text">
         <h3>Every AI sentence is checked</h3>
         <p>Fixed SQL rules decide what counts as a finding. The AI only explains findings that already exist, and an evidence gate checks each sentence against the data. Anything it can't support is left out of the draft.</p>
-        <p class="statline">Demo run: <strong>23 of 23</strong> AI sentences matched the data · <strong>0</strong> dropped</p>
+        <p class="statline">Demo run: <strong>37 of 37</strong> AI sentences matched the data · <strong>0</strong> dropped</p>
       </div>
       <figure class="shot">
-        <img src="assets/demo-finding.png" width="1600" height="864" loading="lazy" alt="A finding card from an ACeS draft report: alert volume rose from 298 to 412, an AI explanation labeled as checked against the data, recommended next steps, and a link to its evidence rows.">
-        <figcaption>The data first, then the AI's checked explanation · synthetic test data</figcaption>
+        <img src="assets/demo-finding.png" width="1600" height="882" loading="lazy" alt="A cross-source finding from an ACeS draft: one device has 3 critical alerts and a critical patch missing for 104 days, followed by an AI explanation labeled as checked against the data, next steps, and a link to its evidence rows.">
+        <figcaption>A finding only the two sources together can show: the data first, then the AI's checked explanation · made-up demo data</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div class="text">
+        <h3>Rule edits, before and after</h3>
+        <p>Detection rules change quietly, and alert counts move with them. ACeS saves each rule's text on every run, shows what changed with the values masked, and compares the alerts before and after the edit.</p>
+        <p class="statline">A client sees a rule edit only when it moved alerts or severity. The rest stay in the rep's briefing.</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/finding-rule.png" width="1200" height="1102" loading="lazy" alt="A Rule Highlight finding: a detection rule's severity went from Medium to High on 12 Nov 2026 and its alerts rose from 14 to 31, with a masked diff of the rule and an AI explanation checked against the data.">
+        <figcaption>Rule Highlight · made-up demo data</figcaption>
       </figure>
     </article>
 
@@ -274,7 +288,7 @@
       <div class="text">
         <h3>A person stays responsible</h3>
         <p>ACeS never contacts a customer and never changes a customer's systems. Each draft waits for the person who requested it to approve, reject, or ask for changes. Only an approved version becomes the final report.</p>
-        <p class="statline">Approved reports are locked and logged with the approver and time.</p>
+        <p class="statline">Requesting changes rewrites only the explanations, never the numbers. Approved reports are locked and logged with the approver and time.</p>
       </div>
       <div class="principle">
         <h3>Data never flows through the AI.</h3>
@@ -292,7 +306,7 @@
       <p>One Orchestrator and two Task Agents, built on Google's Agent Development Kit. Plain code does the collecting and the math; AI is used only where it adds value, and never with tools.</p>
     </div>
     <ol class="steps">
-      <li><span class="ai-tag">Person</span><h3>Request</h3><p>A Customer Success rep asks for a customer review in plain language.</p></li>
+      <li><span class="ai-tag">Person</span><h3>Request</h3><p>A Customer Success rep asks for a review in the web app, with a form or in plain language.</p></li>
       <li><span class="ai-tag">AI, no tools</span><h3>Planner</h3><p>Turns the request into a fixed form. Code refuses anything off the approved list.</p></li>
       <li><span class="ai-tag">Code</span><h3>Collectors</h3><p>Read-only reads from both platforms, run in parallel, written to BigQuery.</p></li>
       <li><span class="ai-tag">SQL</span><h3>Match-up</h3><p>Links devices across both systems. Fixed rules decide the findings.</p></li>
@@ -328,18 +342,36 @@
       <div class="control"><h3>Read-only, twice over</h3><p>Each data source is reached through an allowlist of read tools. Anything else is refused and logged, and the access itself is read-only.</p></div>
       <div class="control"><h3>Tool-less AI agents</h3><p>The Planner and Insight agents have no tools to call. If a hostile input tricks one, it has nothing to act with. Prompt-injection tests check this on every change.</p></div>
       <div class="control"><h3>Evidence or nothing</h3><p>Findings come from fixed SQL rules. AI text that doesn't match a finding never reaches the draft, and every claim keeps a link to its evidence.</p></div>
+      <div class="control"><h3>Signed in, person by person</h3><p>Every page sits behind Google sign-in. The app checks the signed token itself and records each request and review under the person who made it.</p></div>
+      <div class="control"><h3>Every control has a test</h3><p>A privilege matrix lists what each part may never do, and CI fails if any row loses the test that proves it.</p></div>
     </div>
   </div>
 </section>
 
-<section class="block method" id="team">
+<section class="block method" id="delivered">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Delivered as v1.0</h2>
+      <p>Our sponsor signed off on November 30, 2026, and the system, its code and its documentation were handed over to their team at the end of the course.</p>
+    </div>
+    <div class="controls">
+      <div class="control"><h3>A web app for the whole review</h3><p>Request a report, follow it as it runs, then approve it, request changes or reject it. A hosted demo runs on made-up data.</p></div>
+      <div class="control"><h3>Two finished files</h3><p>A rep briefing with talking points, and a client deck in PowerPoint and PDF built on the sponsor's review template.</p></div>
+      <div class="control"><h3>Evidence on demand</h3><p>One download lists every data row behind every finding, so any number in a report can be checked by hand.</p></div>
+      <div class="control"><h3>Coverage gaps, found for you</h3><p>Devices with no patch agent, and servers that send no logs to the SIEM, show up as findings of their own.</p></div>
+      <div class="control"><h3>Ready when you are</h3><p>Data is collected ahead of time, custom date ranges are supported, and if one source is down the rep can still get a report from the other.</p></div>
+      <div class="control"><h3>Documented for handoff</h3><p>A user manual, a deployment guide, a test document and a privilege matrix, kept in the repository with the code.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="team">
   <div class="wrap">
     <div class="section-head">
       <h2>The Team</h2>
       <p>Software engineering students at Kennesaw State University, Team P31-02.</p>
     </div>
     <div class="team">
-      <!-- TODO: fill in each member's role, GitHub and LinkedIn links (or delete the links they don't want). -->
       <div class="member">
         <div class="avatar" aria-hidden="true">AB</div>
         <div><h3>Amelia Black</h3><p class="role">Team Lead · Orchestrator</p><p class="status">Open to new opportunities</p></div>
@@ -378,7 +410,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Everything shown is synthetic test data (client “cust-demo-01”). It shows the system working, not results from any real customer. ACeS is a Phase 1 proof of concept.</p>
+    <p>Everything shown is made-up demo data, for clients such as “Fernhollow County” that don't exist. It shows the system working, not results from any real customer. ACeS is a Phase 1 proof of concept, delivered as v1.0 in November 2026.</p>
     <p>Kennesaw State University · Fall 2026</p>
   </div>
 </footer>
